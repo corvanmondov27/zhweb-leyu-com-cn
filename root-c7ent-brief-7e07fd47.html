@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资料整理 · c7娱乐 信息索引页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3.2rem 1.8rem 4rem;
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+            margin-bottom: 3.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #4b5563;
+            border-left: 3px solid #d1d5db;
+            padding-left: 1.2rem;
+            margin-top: 0.4rem;
+        }
+
+        .hero .sub strong {
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        /* ---------- section ---------- */
+        section {
+            margin-bottom: 2.8rem;
+        }
+
+        section h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid #e5e7eb;
+            color: #111827;
+        }
+
+        section h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            margin-top: 1.2rem;
+            color: #1f2937;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: #2563eb;
+        }
+
+        /* 卡片 —— 极简留白风格 */
+        .card-slim {
+            background: white;
+            border-radius: 12px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f1f3;
+        }
+
+        .card-slim p:last-child {
+            margin-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .feature-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem 1.2rem 1.4rem;
+            border: 1px solid #edf0f2;
+            transition: box-shadow 0.2s;
+        }
+
+        .feature-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .feature-item .icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #111827;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #5f6b7a;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* ---------- FAQ 摘要 ---------- */
+        .faq-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .faq-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .faq-list li:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            color: #111827;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-answer {
+            color: #5f6b7a;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ---------- 底部 ---------- */
+        .footer-links {
+            margin-top: 3.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 2rem;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .footer-links a {
+            color: #4b5563;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footer-links a:hover {
+            color: #111827;
+            border-bottom-color: #9ca3af;
+        }
+
+        .footer-note {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 540px) {
+            .page {
+                padding: 2rem 1.2rem 3rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .card-slim {
+                padding: 1.2rem 1.2rem;
+            }
+
+            section h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>资料整理·信息索引</h1>
+        <div class="sub">
+            围绕 <strong>c7娱乐</strong> 的内容梳理与结构归档<br>
+            保持清晰、克制、可参考
+        </div>
+    </div>
+
+    <!-- 优势区：信息整理的视角 -->
+    <section>
+        <h2>为什么需要整理</h2>
+        <div class="card-slim">
+            <p>网络上的信息常常碎片化、重复度高。当你想快速了解一个领域，或者回顾之前的资料时，一个结构清晰的索引页会比散落的书签、截图更有效率。</p>
+            <p>这里以 <a href="https://root-c7ent.com">c7娱乐</a> 为主要整理对象，把常见的概念、场景、参考线索集中陈列，避免零散查找的麻烦。</p>
+        </div>
+    </section>
+
+    <!-- 特点 / 分类卡片 -->
+    <section>
+        <h2>常用索引分类</h2>
+        <div class="grid-2">
+            <div class="feature-item">
+                <div class="icon">📋</div>
+                <h4>基础概念</h4>
+                <p>术语、背景、常见模式。适合刚接触的人快速建立认知框架。</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">🔗</div>
+                <h4>参考链接</h4>
+                <p>相关站点、文档、社区讨论。保持来源可追溯，减少信息失真。</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">🧩</div>
+                <h4>场景与案例</h4>
+                <p>不同使用情境下的典型做法，记录实际经验而非空泛描述。</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon">📌</div>
+                <h4>注意事项</h4>
+                <p>容易被忽略的细节、常见误解以及安全提示，辅助理性判断。</p>
+            </div>
+        </div>
+        <p style="margin-top: 0.6rem; font-size: 0.95rem; color: #5f6b7a;">这些分类会随着资料积累逐步调整，目前仍在补充中。</p>
+    </section>
+
+    <!-- 说明区：从信息索引出发 -->
+    <section>
+        <h2>关于本页的定位</h2>
+        <div class="card-slim">
+            <p>这个页面不是宣传页，而是一份轻量级的内容说明书。把和 <a href="https://root-c7ent.com">c7娱乐</a> 相关的信息点整理成可阅读的条目，既能帮助自己回顾，也方便分享给需要的人。</p>
+            <p>如果你对某个分类感兴趣，或者发现索引有遗漏，欢迎通过站内方式反馈。整理本身是一个持续的过程，保持开放比追求完整更重要。</p>
+        </div>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <section>
+        <h2>常见疑问摘要</h2>
+        <ul class="faq-list">
+            <li>
+                <span class="faq-question">这份索引和官方页面是什么关系？</span>
+                <span class="faq-answer">它是独立的第三方整理，主要整合公开资料和个人笔记，不是官方公告。所有引用都会标注来源方向。</span>
+            </li>
+            <li>
+                <span class="faq-question">信息会定期更新吗？</span>
+                <span class="faq-answer">会依据有效资料的变动做同步，但不会频繁改动。每次更新都会保留版本说明，方便对比。</span>
+            </li>
+            <li>
+                <span class="faq-question">为什么强调“克制”的语气？</span>
+                <span class="faq-answer">因为整理的目标是提供参考，而不是诱导行为。清晰、平实的表述更有利于读者独立判断。</span>
+            </li>
+            <li>
+                <span class="faq-question">我可以复制或分享这些内容吗？</span>
+                <span class="faq-answer">可以。但请保持原文的完整性和上下文，不要断章取义或用于误导性场景。</span>
+            </li>
+        </ul>
+    </section>
+
+    <!-- 底部链接 -->
+    <div class="footer-links">
+        <a href="https://root-c7ent.com">c7娱乐</a>
+        <a href="#">关于整理</a>
+        <a href="#">更新日志</a>
+        <span>· 索引版 2025</span>
+    </div>
+    <div class="footer-note">
+        页面内容仅供参考，不构成任何建议或承诺。请根据自身情况审慎判断。
+    </div>
+
+</div>
+</body>
+</html>
