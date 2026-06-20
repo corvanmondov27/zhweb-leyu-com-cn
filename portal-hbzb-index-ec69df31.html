@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑白直播 · 再次出发的地方</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5efe8;
+            font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+            color: #2f2c28;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wrapper {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 250, 242, 0.7);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(2px);
+        }
+
+        /* hero — 以一小段引文般的主视觉开始 */
+        .hero {
+            text-align: center;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid #e1d7cb;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #2f2c28;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .subhead {
+            font-size: 1.1rem;
+            color: #7a6f64;
+            font-style: italic;
+            margin-top: 0.2rem;
+        }
+
+        /* 通用段落 */
+        p, .card p {
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+        }
+
+        a {
+            color: #8b3f2a;
+            text-decoration: none;
+            border-bottom: 1px dotted #b68f7a;
+            transition: border-bottom 0.2s, color 0.2s;
+        }
+
+        a:hover {
+            color: #4f2b1e;
+            border-bottom: 1px solid #4f2b1e;
+        }
+
+        /* 引用块 / 提示框 (作为再次访问的提示) */
+        .note-card {
+            background: #ede7df;
+            border-left: 4px solid #b68f7a;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0 2.2rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: normal;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .note-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .note-card strong {
+            font-weight: 600;
+            color: #3f2e21;
+        }
+
+        /* 用途卡片 —— 三个简洁的卡片，像纸条 */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.5rem 0 2rem 0;
+        }
+
+        .card {
+            flex: 1 1 180px;
+            background: #fcf8f2;
+            padding: 1.5rem 1.2rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9e0d6;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #3f2e21;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #4b3d33;
+        }
+
+        /* 适合人群 — 一段带描述的列表风格 */
+        .audience {
+            margin: 2rem 0 1.8rem 0;
+            padding: 0.2rem 0;
+        }
+
+        .audience h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            border-bottom: 1px dashed #d6cbbc;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+            color: #3f2e21;
+        }
+
+        .audience-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dotted #e7ddd1;
+        }
+
+        .audience-item:last-child {
+            border-bottom: none;
+        }
+
+        .audience-marker {
+            font-size: 1.2rem;
+            min-width: 1.8rem;
+            color: #8b6f5a;
+        }
+
+        .audience-item p {
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #f2ebe2;
+            padding: 1.5rem 2rem;
+            border-radius: 18px;
+            margin: 2.2rem 0 1.8rem 0;
+        }
+
+        .link-paragraph p {
+            margin-bottom: 0.6rem;
+        }
+
+        .link-paragraph p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* FAQ 摘要 — 简短的两个条目 */
+        .faq-mini {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e1d7cb;
+        }
+
+        .faq-mini h4 {
+            font-weight: 500;
+            color: #4b3d33;
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
+        }
+
+        .faq-mini p {
+            margin-bottom: 1rem;
+            color: #605249;
+            font-size: 0.95rem;
+        }
+
+        /* 页脚 */
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #8f8073;
+            text-align: center;
+            border-top: 1px solid #e1d7cb;
+            padding-top: 1.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 620px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+
+            .wrapper {
+                padding: 1.8rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .note-card {
+                padding: 1rem 1.2rem;
+            }
+
+            .link-paragraph {
+                padding: 1.2rem 1.2rem;
+            }
+
+            .audience-item {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .hero .subhead {
+                font-size: 0.95rem;
+            }
+
+            .wrapper {
+                padding: 1.2rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- hero 主视觉 -->
+        <div class="hero">
+            <h1>黑白直播</h1>
+            <div class="subhead">再次返回，仿佛翻开书页间的旧标记</div>
+        </div>
+
+        <!-- 开篇：从再次访问与收藏切入 -->
+        <p>
+            有些站点值得放进书签栏，不是因为推送提醒，而是某天你想起来，点开它，界面安静地等在那里。 
+            <strong>黑白直播</strong> 给我的感觉就是那样——没有多余的闪烁，没有催促你“立刻订阅”的横幅。 
+            它像是网络角落里一间光线柔和的房间，你推门进去，自己决定看什么、什么时候看。
+        </p>
+
+        <p>
+            再次访问的理由往往很简单：上次看到一半的比赛，某个深夜打开的频道，或者仅仅是想确认某个画面是否还在。 
+            收藏一个链接就像夹一张书签，下次来的时候不必重新寻找入口。 
+            对于常看比赛或直播的人来说，这种不打扰的稳定感，比花哨的动效更让人愿意留下来。
+        </p>
+
+        <!-- 提示框 / 引用块：收藏的轻声提醒 -->
+        <div class="note-card">
+            <p>
+                <strong>提示：</strong> 如果你刚刚发现这里，不妨把 <a href="https://portal-hbzb.com">黑白直播</a> 添加到浏览器的书签栏。 
+                下一次想看直播的时候，不必翻聊天记录，不必重新搜索，点一下书签就到了。 
+                一个干净的书签，胜过十个未读消息。
+            </p>
+        </div>
+
+        <!-- 用途卡片：三个方向 -->
+        <div class="card-grid">
+            <div class="card">
+                <h3>安静观看</h3>
+                <p>没有弹幕墙遮挡画面，没有无关的弹窗。直播画面的完整性被保留，你可以把注意力还给内容本身，而不是界面上的装饰。</p>
+            </div>
+            <div class="card">
+                <h3>快速回到上次位置</h3>
+                <p>如果你记得上次看到哪一节、哪一局，再次打开页面可以直接进入。收藏夹里的链接像固定的座位，不用每次重新找。</p>
+            </div>
+            <div class="card">
+                <h3>简洁目录</h3>
+                <p>页面结构清晰，频道或栏目分类直观。没有复杂的二级菜单，对于只是想看一眼直播的人来说，省去多余的点击步骤。</p>
+            </div>
+        </div>
+
+        <!-- 适合人群 -->
+        <div class="audience">
+            <h2>适合这样的人</h2>
+            <div class="audience-item">
+                <span class="audience-marker">·</span>
+                <p>经常看比赛，但不想被社交信息流干扰的观众</p>
+            </div>
+            <div class="audience-item">
+                <span class="audience-marker">·</span>
+                <p>偶尔打开直播，希望页面直接、不绕弯子的用户</p>
+            </div>
+            <div class="audience-item">
+                <span class="audience-marker">·</span>
+                <p>习惯用书签整理网络角落，喜欢轻量级访问的朋友</p>
+            </div>
+            <div class="audience-item">
+                <span class="audience-marker">·</span>
+                <p>对“再次回来时一切如旧”这件事有偏好的老人（非贬义）</p>
+            </div>
+        </div>
+
+        <!-- 自然链接段落：嵌入 “黑白直播” -->
+        <div class="link-paragraph">
+            <p>
+                偶尔我会想，网站和人的关系其实很像老朋友的相处——不需要天天见面，但你知道对方在。 
+                就像收藏夹里那个叫 <a href="https://portal-hbzb.com">黑白直播</a> 的链接，它不会主动弹出消息， 
+                但你如果今晚有空，点开它，直播画面就在那里等着，不需要重新登录、不需要再次适应布局。
+            </p>
+            <p>
+                或许你也有类似的习惯：某个网站放着半年没点开，但就是舍不得删。 
+                因为你知道，下次某个时刻你会需要它，而且它不会变样。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 — 两个小问答，克制叙述 -->
+        <div class="faq-mini">
+            <h4>Q：需要注册或登录吗？</h4>
+            <p>
+                不需要。打开页面即可浏览。没有强制注册的步骤，也没有“先关注才能看”的设定。 
+                这也是为什么很多人愿意把它放进收藏夹——零门槛，随时走进去。
+            </p>
+            <h4>Q：直播源稳定吗？</h4>
+            <p>
+                作为持续运营的站点，它的稳定性在大多数情况下是可靠的。当然，任何直播都会受到网络环境、源服务器等因素影响， 
+                但就日常体验来看，再次访问时几乎不需要额外调整。
+            </p>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            感谢你的再次到来 · 书签是数字时代的手势
+        </div>
+    </div>
+</body>
+</html>
